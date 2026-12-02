@@ -1,2 +1,2 @@
 release: python manage.py migrate
-web: gunicorn sudoku.wsgi:application --bind 0.0.0.0:$PORT --log-file -
+web: python manage.py migrate && gunicorn sudoku.wsgi:application --bind 0.0.0.0:$PORT --log-file -
