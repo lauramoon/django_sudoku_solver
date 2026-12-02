@@ -142,3 +142,5 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 if os.environ.get('DJANGO_DEBUG', '') == 'False':
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SECURE_SSL_REDIRECT = True
+
+DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
