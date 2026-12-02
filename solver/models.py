@@ -42,13 +42,11 @@ class Parent(models.Model):
     difficulty = models.CharField(max_length=20, default='', blank=True)
 
     def save(self, *args, **kwargs):
-        not_created = not self.uuid
-        print("Not created")
         if self.try_solve:
             self.solved, self.puzzle_solution = solve_puzzle(self.puzzle_string, self.name)
             self.try_solve = False
         if self.create_string:
-            value_list = [0]*81
+            value_list = ['0']*81
             for box in BoxValue.objects.filter(parent=self):
                 box_string = box.box_value if box.box_value else '0'
                 value_list[box.box_index] = box_string
@@ -56,10 +54,6 @@ class Parent(models.Model):
             self.create_string = False
 
         super().save(*args, **kwargs)
-        # if not_created:
-        #     print("Second not created")
-        #     for i in range(0, 81):
-        #         BoxValue.objects.create(parent=self, box_index=i)
 
     def __str__(self):
         return self.name
